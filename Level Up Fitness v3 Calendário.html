@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Level Up">
+<meta name="theme-color" content="#070a17">
+<title>Level Up Fitness</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;background:radial-gradient(circle at 50% -10%,#16225a 0,#070a17 55%) fixed;color:#e9eeff;font-family:-apple-system,system-ui,sans-serif;padding:18px 16px 60px;max-width:520px}
+h1{font-size:12px;letter-spacing:4px;color:#6fd0ff;text-align:center;margin:2px 0 16px;font-weight:700}
+.card{background:linear-gradient(160deg,#141b3d,#0e1330);border:1px solid #28367a;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px #00000055,inset 0 1px 0 #ffffff10}
+.lab{font-size:11px;letter-spacing:2px;color:#8696d0;font-weight:600;text-transform:uppercase}
+.top{display:flex;align-items:center;gap:14px}
+.rank{width:68px;height:68px;border-radius:16px;border:2px solid #6fd0ff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:#6fd0ff;text-shadow:0 0 14px #6fd0ff;box-shadow:0 0 20px #3aa8ff44}
+.lv{font-size:24px;font-weight:800}
+.bar{height:10px;background:#070a17;border-radius:8px;overflow:hidden;margin-top:8px;border:1px solid #28367a}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2a6bff,#6fd0ff);transition:width .5s}
+.bar.g i{background:linear-gradient(90deg,#13b36a,#7dffb0)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats b{display:block;font-size:22px;color:#fff}.stats span{font-size:11px;color:#8696d0}
+.row{display:flex;gap:8px}
+input[type=number],input[type=text]{flex:1;min-width:0;background:#070a17;color:#fff;border:1px solid #28367a;border-radius:12px;padding:12px;font-size:16px;font-family:inherit}
+textarea{width:100%;background:#070a17;color:#fff;border:1px solid #28367a;border-radius:12px;padding:12px;font-size:16px;font-family:inherit;min-height:84px;resize:none}
+.btn{background:linear-gradient(135deg,#2a6bff,#4aa8ff);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h b{font-size:16px;text-transform:capitalize}
+.nav{background:#0b1030;border:1px solid #28367a;color:#fff;width:36px;height:36px;border-radius:10px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dw{font-size:10px;color:#6c7cb4;text-align:center;padding:2px 0}
+.d{aspect-ratio:1;border-radius:12px;background:#0b1030;border:1px solid #1c2658;color:#cdd7ff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:600;position:relative;padding:0}
+.d.out{opacity:.3}
+.d.today{border-color:#6fd0ff}
+.d.sel{background:#2a6bff;color:#fff;border-color:#6fd0ff;box-shadow:0 0 16px #2a6bff88}
+.d .dot{width:6px;height:6px;border-radius:50%;margin-top:3px;background:transparent}
+.dot.full{background:#3dffa0}.dot.part{background:#ffc94a}.dot.fail{background:#ff5d6c}
+.leg{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:11px;color:#8696d0}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.wk{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.wk button{flex:1;min-width:48px;background:#0b1030;border:1px solid #1c2658;border-radius:12px;color:#cdd7ff;padding:8px 0;font-size:11px;font-family:inherit}
+.wk button b{display:block;font-size:16px;color:#fff}
+.wk button.sel{background:#2a6bff;border-color:#6fd0ff}
+.dayt{font-size:20px;font-weight:800;margin:2px 0 2px;text-transform:capitalize}
+.q{border-top:1px solid #1c2658;padding:14px 0}
+.q:first-of-type{border-top:0}
+.qt{font-size:15px;line-height:1.35}.qx{font-size:12px;color:#6fd0ff;margin-top:2px}
+.st{display:flex;gap:8px;margin-top:10px}
+.st button{flex:1;padding:10px 0;border-radius:12px;border:1px solid #28367a;background:#0b1030;color:#cdd7ff;font-size:14px;font-weight:600;font-family:inherit}
+.st button.on-d{background:#12b86a;border-color:#12b86a;color:#04170d}
+.st button.on-f{background:#ff5d6c;border-color:#ff5d6c;color:#2a0509}
+.why{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips button{background:#0b1030;border:1px solid #28367a;border-radius:20px;color:#cdd7ff;padding:7px 12px;font-size:13px;font-family:inherit}
+.chips button.on{background:#ff5d6c33;border-color:#ff5d6c;color:#fff}
+.q.isd .qt{color:#7e8fc4}
+#msg{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#2a6bff,#4aa8ff);padding:11px 20px;border-radius:14px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;z-index:9;box-shadow:0 8px 30px #2a6bff66}
+#msg.s{opacity:1}
+.note{font-size:11px;color:#5b6a9f;line-height:1.5;text-align:center;margin-top:6px}
+</style></head><body>
+<div id="msg"></div>
+<h1>SISTEMA · MISSÃO 88 KG</h1>
+<div id="app"></div>
+<script>
+var K='lvlfit_v2',START=96,GOAL=88;
+function pad(n){return n<10?'0'+n:''+n}
+function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parse(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.days)S={start:key(new Date()),days:{},w:[]};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+var todayK=key(new Date()),sel=todayK,vm=parse(todayK);vm.setDate(1);
+var DW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+var MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+var DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+var WHY=['Sem tempo','Cansaço','Dor ou desconforto','Clima','Falta de vontade','Esqueci','Outro'];
+function diffDays(a,b){return Math.round((parse(a)-parse(b))/864e5)}
+function weekOf(k){return Math.max(1,Math.floor(diffDays(k,S.start)/7)+1)}
+function run(w){
+ if(w<=3)return'Corrida leve: 1 min correndo e 2 min andando, repetir 8 vezes. Aquecer 5 min andando.';
+ if(w<=6)return'Corrida: 3 min correndo e 1 min andando, repetir 6 vezes. Aquecer 5 min.';
+ if(w<=9)return'Corrida: 8 min correndo e 1 min andando, repetir 3 vezes. Aquecer 5 min.';
+ if(w<=12)return'Corrida contínua de 3 km em ritmo confortável.';
+ if(w<=14)return'Corrida contínua de 4 km em ritmo confortável.';
+ if(w==15)return'Corrida contínua de 5 km, sem se preocupar com o tempo.';
+ return'TESTE: 5 km em menos de 30 min, ritmo de 6:00 por km. Aqueça bem antes.'}
+function quests(k){var d=parse(k).getDay(),w=weekOf(k),t;
+ if(d==1||d==3||d==5)t=['Corrida: '+run(w),60];
+ else if(d==6)t=['Caminhada longa de 45 a 60 min em ritmo firme',40];
+ else if(d==0)t=['Descanso ativo: caminhada leve de 30 min e alongamento',20];
+ else t=['Força 20 min: 3x15 agachamentos, 3x10 flexões (pode ser no joelho), 3x30 s de prancha',40];
+ return[{id:'tr',t:t[0],x:t[1]},
+ {id:'ag',t:'Beber 3 litros de água ao longo do dia',x:15},
+ {id:'pa',t:'Fazer 8 mil passos',x:20},
+ {id:'ac',t:'Sem refrigerante, suco de caixinha e doce',x:20},
+ {id:'pr',t:'Proteína em todas as refeições (ovo, frango, peixe, carne magra)',x:15},
+ {id:'so',t:'Dormir 7 horas ou mais',x:20}]}
+function day(k){return S.days[k]||{q:{},note:''}}
+function mk(k){if(!S.days[k])S.days[k]={q:{},note:''};return S.days[k]}
+function stats(k){var q=quests(k),d=day(k),n=0,f=0;q.forEach(function(a){var s=d.q[a.id];if(s&&s.s=='d')n++;if(s&&s.s=='f')f++});return{n:n,f:f,t:q.length}}
+function totalXP(){var xp=0;Object.keys(S.days).forEach(function(k){var q=quests(k),d=day(k),n=0;q.forEach(function(a){var s=d.q[a.id];if(s&&s.s=='d'){xp+=a.x;n++}});if(n==q.length)xp+=50});
+ var p=START;S.w.forEach(function(e){if(e.kg<p)xp+=30;p=e.kg});return xp}
+function need(l){return 100+(l-1)*60}
+function lvl(){var x=totalXP(),l=1;while(x>=need(l)){x-=need(l);l++}return{l:l,x:x,n:need(l)}}
+function streak(){var k=todayK,c=0,st=stats(k);if(st.n!=st.t){var d=parse(k);d.setDate(d.getDate()-1);k=key(d)}
+ for(var i=0;i<400;i++){var s=stats(k);if(s.n==s.t&&s.t>0){c++;var d2=parse(k);d2.setDate(d2.getDate()-1);k=key(d2)}else break}return c}
+function msg(t){var m=document.getElementById('msg');m.textContent=t;m.className='s';setTimeout(function(){m.className=''},2000)}
+function rankOf(l){var r='E';[[5,'D'],[10,'C'],[20,'B'],[35,'A'],[50,'S']].forEach(function(a){if(l>=a[0])r=a[1]});return r}
+function fmtDay(k){var d=parse(k);return DIAS[d.getDay()]+', '+d.getDate()+' de '+MES[d.getMonth()]}
+function render(){
+ var v=lvl(),cur=S.w.length?S.w[S.w.length-1].kg:START,lost=Math.max(0,START-cur),h='';
+ h+='<div class="card"><div class="top"><div class="rank">'+rankOf(v.l)+'</div><div style="flex:1"><div class="lv">Nível '+v.l+'</div><div class="lab" style="margin-top:2px">'+v.x+' / '+v.n+' XP</div><div class="bar"><i style="width:'+(v.x/v.n*100)+'%"></i></div></div></div></div>';
+ var ts=stats(todayK);
+ h+='<div class="card stats"><div><b>'+streak()+'</b><span>Dias seguidos</span></div><div><b>'+ts.n+'/'+ts.t+'</b><span>Hoje</span></div><div><b>'+Math.min(16,weekOf(todayK))+'</b><span>Semana</span></div></div>';
+ h+='<div class="card"><div class="lab">Meta de peso</div><div class="lv" style="margin-top:4px">'+cur.toFixed(1)+' kg <span style="font-size:13px;color:#8696d0;font-weight:500">→ '+GOAL+' kg</span></div><div class="bar g"><i style="width:'+Math.min(100,lost/(START-GOAL)*100)+'%"></i></div><div class="lab" style="margin:8px 0 10px;text-transform:none;letter-spacing:0">Perdeu '+lost.toFixed(1)+' kg. Faltam '+Math.max(0,cur-GOAL).toFixed(1)+' kg.</div><div class="row"><input id="kg" type="number" step="0.1" inputmode="decimal" placeholder="Peso de hoje (kg)"><button class="btn" data-a="peso">Salvar</button></div></div>';
+ // calendario
+ var y=vm.getFullYear(),m=vm.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
+ h+='<div class="card"><div class="cal-h"><button class="nav" data-a="prev">‹</button><b>'+MES[m]+' '+y+'</b><button class="nav" data-a="next">›</button></div><div class="grid">';
+ DW.forEach(function(x){h+='<div class="dw">'+x+'</div>'});
+ for(var i=0;i<first;i++)h+='<div></div>';
+ for(var d=1;d<=dim;d++){var k=y+'-'+pad(m+1)+'-'+pad(d),s=stats(k),dc='';
+  if(s.n==s.t)dc='full';else if(s.f>0)dc='fail';else if(s.n>0)dc='part';
+  h+='<button class="d'+(k==todayK?' today':'')+(k==sel?' sel':'')+'" data-a="sel" data-k="'+k+'">'+d+'<span class="dot '+dc+'"></span></button>'}
+ h+='</div><div class="leg"><span><i style="background:#3dffa0"></i>Completo</span><span><i style="background:#ffc94a"></i>Parcial</span><span><i style="background:#ff5d6c"></i>Falhou</span></div></div>';
+ // dia selecionado
+ var sd=parse(sel),wd=new Date(sd);wd.setDate(wd.getDate()-wd.getDay());
+ h+='<div class="card"><div class="wk">';
+ for(var j=0;j<7;j++){var dd=new Date(wd);dd.setDate(wd.getDate()+j);var kk=key(dd);h+='<button class="'+(kk==sel?'sel':'')+'" data-a="sel" data-k="'+kk+'">'+DW[dd.getDay()]+'<b>'+dd.getDate()+'</b></button>'}
+ h+='</div><div class="dayt">'+fmtDay(sel)+'</div><div class="lab">Dia '+(diffDays(sel,S.start)+1)+' · Semana '+weekOf(sel)+'</div><div style="margin-top:8px">';
+ var dd2=day(sel);
+ quests(sel).forEach(function(a){var s=dd2.q[a.id]||{},ok=s.s=='d',no=s.s=='f';
+  h+='<div class="q'+(ok?' isd':'')+'"><div class="qt">'+esc(a.t)+'</div><div class="qx">+'+a.x+' XP</div><div class="st"><button class="'+(ok?'on-d':'')+'" data-a="d" data-q="'+a.id+'">✓ Concluí</button><button class="'+(no?'on-f':'')+'" data-a="f" data-q="'+a.id+'">✕ Não consegui</button></div>';
+  if(no){h+='<div class="why"><div class="chips">';WHY.forEach(function(w){h+='<button class="'+(s.r==w?'on':'')+'" data-a="why" data-q="'+a.id+'" data-w="'+w+'">'+w+'</button>'});
+   h+='</div><input type="text" data-a="qn" data-q="'+a.id+'" placeholder="O que aconteceu? (opcional)" value="'+esc(s.n||'')+'"></div>'}
+  h+='</div>'});
+ h+='</div><div class="lab" style="margin:12px 0 8px">Observações do dia</div><textarea data-a="note" placeholder="Como foi o dia? Dificuldades, sensações, tempo, distância...">'+esc(dd2.note||'')+'</textarea></div>';
+ h+='<div class="note">Objetivo final: correr 5 km em menos de 30 minutos na semana 16. Se sentir dor forte, tontura ou falta de ar fora do normal, pare e procure um médico.</div>';
+ var ae=document.activeElement,keepScroll=window.scrollY;
+ document.getElementById('app').innerHTML=h;window.scrollTo(0,keepScroll)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a'),q=b.getAttribute('data-q');
+ if(a=='sel'){sel=b.getAttribute('data-k');var d=parse(sel);vm=new Date(d.getFullYear(),d.getMonth(),1);render()}
+ else if(a=='prev'){vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);render()}
+ else if(a=='next'){vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);render()}
+ else if(a=='d'||a=='f'){var D=mk(sel),c=D.q[q]||{},ns=a;
+  if(c.s==ns){delete D.q[q]}else{var before=lvl().l,all0=stats(sel);D.q[q]={s:ns,r:ns=='f'?c.r:'',n:ns=='f'?c.n:''};
+   if(ns=='d'){var x=quests(sel).filter(function(z){return z.id==q})[0].x;msg('+'+x+' XP');var s2=stats(sel);if(s2.n==s2.t)msg('Dia completo! +50 XP')}
+   if(lvl().l>before)msg('LEVEL UP! Nível '+lvl().l)}
+  save();render()}
+ else if(a=='why'){var D2=mk(sel);D2.q[q].r=b.getAttribute('data-w');save();render()}
+ else if(a=='peso'){var el=document.getElementById('kg'),v=parseFloat(el.value.replace(',','.'));
+  if(!v||v<40||v>250){msg('Digite um peso válido');return}
+  S.w=S.w.filter(function(z){return z.d!=todayK});S.w.push({d:todayK,kg:v});S.w.sort(function(a,b){return a.d<b.d?-1:1});save();msg('Peso salvo');render()}});
+document.addEventListener('input',function(e){var t=e.target,a=t.getAttribute('data-a');
+ if(a=='note'){mk(sel).note=t.value;save()}
+ else if(a=='qn'){var D=mk(sel);if(D.q[t.getAttribute('data-q')]){D.q[t.getAttribute('data-q')].n=t.value;save()}}});
+render();
+</script></body></html>
